@@ -3,6 +3,7 @@ package dev.sculkpact.command;
 import dev.sculkpact.SculkPact;
 import dev.sculkpact.SculkPactConfig;
 import dev.sculkpact.entity.EchoTrader;
+import dev.sculkpact.punish.AlertStateMachine;
 import dev.sculkpact.registry.ModEntities;
 import dev.sculkpact.trade.TradeTable;
 import dev.sculkpact.trade.TradeTableLoader;
@@ -17,6 +18,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
 /**
@@ -45,6 +47,16 @@ public final class SculkPactCommands {
 
         root.then(Commands.literal("reload")
                 .executes(context -> reload(context.getSource())));
+
+        root.then(Commands.literal("debug")
+                .then(Commands.literal("on")
+                        .executes(context -> debugOn(context.getSource())))
+                .then(Commands.literal("off")
+                        .executes(context -> debugOff(context.getSource())))
+                .executes(context -> debugStatus(context.getSource())));
+
+        root.then(Commands.literal("traders")
+                .executes(context -> listTraders(context.getSource())));
 
         dispatcher.register(root);
     }
@@ -83,6 +95,80 @@ public final class SculkPactCommands {
         int trades = TradeTable.get().getEntries().size();
         int weights = TradeWeights.all().size();
         source.sendSuccess(() -> Component.translatable("command.sculkpact.reload.success", trades, weights), true);
+        return 1;
+    }
+
+    // ---- debug / traders ----
+
+    private static int debugOn(CommandSourceStack source) {
+        SculkPactConfig cfg = SculkPactConfig.get();
+        cfg = new SculkPactConfig(
+                cfg.radius(), cfg.maxGainPerTick(), cfg.sameTypeStacking(),
+                cfg.alertDecayPerTick(), cfg.logUnknownEvents(),
+                true, cfg.debugLogVibration(),
+                cfg.thresholdLow(), cfg.thresholdMid(), cfg.thresholdHigh(),
+                cfg.tierLowEnabled(), cfg.tierLowIntensity(),
+                cfg.tierMidEnabled(), cfg.tierMidIntensity(),
+                cfg.tierHighEnabled(), cfg.tierHighIntensity(),
+                cfg.punishEnabled(), cfg.wardenEnabled(), cfg.resetOnPunish(),
+                cfg.sonicBoomDamage(), cfg.shriekRadius(), cfg.wardenDistance(),
+                cfg.darknessDuration(), cfg.slownessDuration(), cfg.slownessAmplifier());
+        SculkPactConfig.setForDebug(cfg);
+        source.sendSuccess(() -> Component.translatable("command.sculkpact.debug.on"), true);
+        SculkPact.LOGGER.info("[sculkpact] debug ON");
+        return 1;
+    }
+
+    private static int debugOff(CommandSourceStack source) {
+        SculkPactConfig cfg = SculkPactConfig.get();
+        cfg = new SculkPactConfig(
+                cfg.radius(), cfg.maxGainPerTick(), cfg.sameTypeStacking(),
+                cfg.alertDecayPerTick(), cfg.logUnknownEvents(),
+                false, cfg.debugLogVibration(),
+                cfg.thresholdLow(), cfg.thresholdMid(), cfg.thresholdHigh(),
+                cfg.tierLowEnabled(), cfg.tierLowIntensity(),
+                cfg.tierMidEnabled(), cfg.tierMidIntensity(),
+                cfg.tierHighEnabled(), cfg.tierHighIntensity(),
+                cfg.punishEnabled(), cfg.wardenEnabled(), cfg.resetOnPunish(),
+                cfg.sonicBoomDamage(), cfg.shriekRadius(), cfg.wardenDistance(),
+                cfg.darknessDuration(), cfg.slownessDuration(), cfg.slownessAmplifier());
+        SculkPactConfig.setForDebug(cfg);
+        source.sendSuccess(() -> Component.translatable("command.sculkpact.debug.off"), true);
+        SculkPact.LOGGER.info("[sculkpact] debug OFF");
+        return 1;
+    }
+
+    private static int debugStatus(CommandSourceStack source) {
+        SculkPactConfig cfg = SculkPactConfig.get();
+        source.sendSuccess(() -> Component.translatable(
+                "command.sculkpact.debug.status", cfg.debug(), cfg.debugLogVibration()), false);
+        return 1;
+    }
+
+    private static int listTraders(CommandSourceStack source) {
+        MinecraftServer server = source.getServer();
+        java.util.List<EchoTrader> all = new java.util.ArrayList<>();
+        for (ServerLevel level : server.getAllLevels()) {
+            all.addAll(level.getEntitiesOfClass(EchoTrader.class,
+                    new net.minecraft.world.phys.AABB(
+                            Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY, Double.NEGATIVE_INFINITY,
+                            Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY, Double.POSITIVE_INFINITY)));
+        }
+        if (all.isEmpty()) {
+            source.sendSuccess(() -> Component.translatable("command.sculkpact.traders.none"), false);
+        } else {
+            int total = all.size();
+            for (EchoTrader t : all) {
+                source.sendSuccess(() -> Component.translatable(
+                        "command.sculkpact.traders.line",
+                        t.getId(),
+                        String.format("%.1f / %.1f / %.1f", t.getX(), t.getY(), t.getZ()),
+                        t.level().dimension().location(),
+                        t.getEcho(), String.format("%.1f", t.getAlert()),
+                        t.currentTier().name()), false);
+            }
+            source.sendSuccess(() -> Component.translatable("command.sculkpact.traders.summary", total), false);
+        }
         return 1;
     }
 }

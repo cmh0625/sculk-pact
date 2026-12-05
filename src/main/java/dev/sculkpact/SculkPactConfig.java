@@ -31,6 +31,8 @@ public final class SculkPactConfig {
     public static final int DEFAULT_SAME_TYPE_STACKING = 4;
     public static final float DEFAULT_ALERT_DECAY_PER_TICK = 0.02F;
     public static final boolean DEFAULT_LOG_UNKNOWN_EVENTS = false;
+    public static final boolean DEFAULT_DEBUG = false;
+    public static final boolean DEFAULT_DEBUG_LOG_VIBRATION = true;
 
     // ---- 惩罚默认值 ----
     public static final int DEFAULT_THRESHOLD_LOW = 30;
@@ -55,6 +57,8 @@ public final class SculkPactConfig {
     private final int sameTypeStacking;
     private final float alertDecayPerTick;
     private final boolean logUnknownEvents;
+    private final boolean debug;
+    private final boolean debugLogVibration;
 
     private final int thresholdLow;
     private final int thresholdMid;
@@ -75,8 +79,9 @@ public final class SculkPactConfig {
     private final int slownessDuration;
     private final int slownessAmplifier;
 
-    private SculkPactConfig(int radius, int maxGainPerTick, int sameTypeStacking,
+    public SculkPactConfig(int radius, int maxGainPerTick, int sameTypeStacking,
                             float alertDecayPerTick, boolean logUnknownEvents,
+                            boolean debug, boolean debugLogVibration,
                             int thresholdLow, int thresholdMid, int thresholdHigh,
                             boolean tierLowEnabled, float tierLowIntensity,
                             boolean tierMidEnabled, float tierMidIntensity,
@@ -89,6 +94,8 @@ public final class SculkPactConfig {
         this.sameTypeStacking = sameTypeStacking;
         this.alertDecayPerTick = alertDecayPerTick;
         this.logUnknownEvents = logUnknownEvents;
+        this.debug = debug;
+        this.debugLogVibration = debugLogVibration;
         this.thresholdLow = thresholdLow;
         this.thresholdMid = thresholdMid;
         this.thresholdHigh = thresholdHigh;
@@ -112,7 +119,7 @@ public final class SculkPactConfig {
     private static SculkPactConfig defaults() {
         return new SculkPactConfig(DEFAULT_RADIUS, DEFAULT_MAX_GAIN_PER_TICK,
                 DEFAULT_SAME_TYPE_STACKING, DEFAULT_ALERT_DECAY_PER_TICK,
-                DEFAULT_LOG_UNKNOWN_EVENTS,
+                DEFAULT_LOG_UNKNOWN_EVENTS, DEFAULT_DEBUG, DEFAULT_DEBUG_LOG_VIBRATION,
                 DEFAULT_THRESHOLD_LOW, DEFAULT_THRESHOLD_MID, DEFAULT_THRESHOLD_HIGH,
                 DEFAULT_TIER_ENABLED, DEFAULT_TIER_INTENSITY,
                 DEFAULT_TIER_ENABLED, DEFAULT_TIER_INTENSITY,
@@ -125,6 +132,11 @@ public final class SculkPactConfig {
     /** 当前生效配置（永不为 null）。 */
     public static SculkPactConfig get() {
         return instance;
+    }
+
+    /** 供 /sculkpact debug 命令临时切换 debug 开关 — 不写回文件，reload 后还原。 */
+    public static void setForDebug(SculkPactConfig cfg) {
+        instance = cfg;
     }
 
     /** 配置文件绝对路径（FabricLoader#getConfigDir 已核实存在）。 */
@@ -169,6 +181,8 @@ public final class SculkPactConfig {
         int sameType = sameTypeStacking(o.get("sameTypeStacking"));
         float decay = floatField(o, "alertDecayPerTick", DEFAULT_ALERT_DECAY_PER_TICK);
         boolean logUnknown = boolField(o, "logUnknownEvents", DEFAULT_LOG_UNKNOWN_EVENTS);
+        boolean debug = boolField(o, "debug", DEFAULT_DEBUG);
+        boolean debugLogVibration = boolField(o, "debugLogVibration", DEFAULT_DEBUG_LOG_VIBRATION);
 
         if (radius <= 0) {
             radius = DEFAULT_RADIUS;
@@ -259,6 +273,7 @@ public final class SculkPactConfig {
         }
 
         return new SculkPactConfig(radius, maxGain, sameType, decay, logUnknown,
+                debug, debugLogVibration,
                 thresholdLow, thresholdMid, thresholdHigh,
                 tierLowEnabled, tierLowIntensity,
                 tierMidEnabled, tierMidIntensity,
@@ -299,6 +314,8 @@ public final class SculkPactConfig {
         o.addProperty("sameTypeStacking", c.sameTypeStacking);
         o.addProperty("alertDecayPerTick", c.alertDecayPerTick);
         o.addProperty("logUnknownEvents", c.logUnknownEvents);
+        o.addProperty("debug", c.debug);
+        o.addProperty("debugLogVibration", c.debugLogVibration);
 
         JsonObject punish = new JsonObject();
         punish.addProperty("enabled", c.punishEnabled);
@@ -468,5 +485,13 @@ public final class SculkPactConfig {
 
     public int slownessAmplifier() {
         return slownessAmplifier;
+    }
+
+    public boolean debug() {
+        return debug;
+    }
+
+    public boolean debugLogVibration() {
+        return debugLogVibration;
     }
 }

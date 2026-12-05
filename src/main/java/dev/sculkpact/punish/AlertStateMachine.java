@@ -1,5 +1,6 @@
 package dev.sculkpact.punish;
 
+import dev.sculkpact.SculkPact;
 import dev.sculkpact.SculkPactConfig;
 import dev.sculkpact.entity.EchoTrader;
 
@@ -45,9 +46,13 @@ public class AlertStateMachine {
         if (target == current) {
             return current;
         }
+        Tier prev = current;
         if (target.ordinal() > current.ordinal()) {
             // 升档：越过阈值即进入。
             current = target;
+            if (cfg.debug()) {
+                SculkPact.LOGGER.warn("[sculkpact] ALERT TIER UP {} → {} (alert={})", prev, current, alert);
+            }
             return current;
         }
         // 降档：需跌破「当前档阈值 − 裕量」才退出，避免边界抖动。
@@ -55,6 +60,9 @@ public class AlertStateMachine {
         float margin = Math.max(1.0F, threshold * 0.15F);
         if (alert < threshold - margin) {
             current = target;
+            if (cfg.debug()) {
+                SculkPact.LOGGER.debug("[sculkpact] ALERT TIER DOWN {} → {} (alert={}, margin={})", prev, current, alert, margin);
+            }
         }
         return current;
     }

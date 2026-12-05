@@ -1,5 +1,6 @@
 package dev.sculkpact.entity;
 
+import dev.sculkpact.SculkPact;
 import dev.sculkpact.SculkPactConfig;
 import dev.sculkpact.menu.EchoTradeMenu;
 import dev.sculkpact.net.SculkPactNetworking;
@@ -49,6 +50,11 @@ public class EchoTrader extends PathfinderMob {
 
     /** 警觉分档状态机（每实体一个，滞回判定，避免边界抖动）。 */
     private final AlertStateMachine alertState = new AlertStateMachine();
+
+    /** 公开只读访问器：当前警觉档位，供 /sculkpact traders 等工具命令使用。 */
+    public AlertStateMachine.Tier currentTier() {
+        return alertState.current();
+    }
 
     public EchoTrader(EntityType<? extends PathfinderMob> type, Level level) {
         super(type, level);
@@ -200,13 +206,21 @@ public class EchoTrader extends PathfinderMob {
         }
         echoGainedThisTick += gain;
         echo = (int) Math.min(Integer.MAX_VALUE, (long) echo + gain);
+        if (cfg.debug() && cfg.debugLogVibration() && gain > 0) {
+            SculkPact.LOGGER.debug("[sculkpact] EchoTrader@{} +{} echo (event={}, gained={}→{}, trader now echo={}, alert={})",
+                    getId(), gain, key, amount, gain, echo, alert);
+        }
     }
 
     public void addAlert(float amount) {
         if (amount <= 0.0F) {
             return;
         }
+        SculkPactConfig cfg = SculkPactConfig.get();
         alert = Math.min(1_000_000.0F, alert + amount);
+        if (cfg.debug()) {
+            SculkPact.LOGGER.debug("[sculkpact] EchoTrader@{} +{} alert → now alert={}", getId(), amount, alert);
+        }
     }
 
     /**
@@ -220,9 +234,15 @@ public class EchoTrader extends PathfinderMob {
             return true;
         }
         if (echo < cost) {
+            if (SculkPactConfig.get().debug()) {
+                SculkPact.LOGGER.debug("[sculkpact] EchoTrader@{} CONSUME FAIL need={}, have={}", getId(), cost, echo);
+            }
             return false;
         }
         echo -= cost;
+        if (SculkPactConfig.get().debug()) {
+            SculkPact.LOGGER.debug("[sculkpact] EchoTrader@{} CONSUME OK cost={}, remain={}", getId(), cost, echo);
+        }
         return true;
     }
 
