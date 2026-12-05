@@ -1,0 +1,22 @@
+{
+  "item.sculkpact.echo_fragment": "エコーフラグメント",
+  "entity.sculkpact.echo_trader": "エコートレーダー",
+  "command.sculkpact.summon.success": "%s, %s, %s にエコートレーダーを召喚しました",
+  "command.sculkpact.summon.failure": "エコートレーダーを召喚できませんでした",
+  "command.sculkpact.reload.success": "スクラック契約を再読み込みしました：取引 %s 件、振動 %s 件",
+  "message.sculkpact.echo_trader.info": "エコー：%s、警戒：%s",
+  "message.sculkpact.trade.success": "取引完了。エコーを消費しました。",
+  "message.sculkpact.trade.unknown": "その取引は利用できません。",
+  "message.sculkpact.trade.locked": "その取引はまだ解放されていません。",
+  "message.sculkpact.trade.insufficient": "エコーが不足しています。",
+  "message.sculkpact.trade.no_trader": "エコートレーダーは利用できません。",
+  "screen.sculkpact.echo_trade.title": "エコー取引",
+  "screen.sculkpact.echo_trade.echo": "エコー：%s",
+  "screen.sculkpact.echo_trade.alert": "警戒：%s",
+  "screen.sculkpact.echo_trade.cost": "消費：%s",
+  "sculkpact.trade.echo_fragment_starter": "初期エコーフラグメント",
+  "sculkpact.trade.echo_fragment_bundle": "エコーフラグメント束",
+  "sculkpact.trade.amethyst_shard": "アメジストの欠片",
+  "sculkpact.trade.echo_shard": "エコーシャード",
+  "sculkpact.trade.echo_fragment_bulk": "大量エコーフラグメント"
+}

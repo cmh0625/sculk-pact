@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "id": "sculkpact",
+  "version": "${version}",
+  "name": "Sculk Pact",
+  "description": "幽匿契约 / Sculk Pact — 振动折算回声值、数据驱动兑换、警觉分档惩罚。",
+  "icon": "assets/sculkpact/icon.png",
+  "authors": ["cmh0625"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.sculkpact.SculkPact"],
+    "client": ["dev.sculkpact.client.SculkPactClient"]
+  },
+  "mixins": ["sculkpact.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~1.21.1",
+    "java": ">=21",
+    "fabric-api": ">=0.116.19"
+  }
+}

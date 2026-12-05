@@ -1,0 +1,37 @@
+[
+  {
+    "id": "sculkpact:echo_fragment_starter",
+    "cost": 20,
+    "result": { "item": "sculkpact:echo_fragment", "count": 1 },
+    "weight": 100,
+    "unlock": { "type": "echo_total", "value": 0 }
+  },
+  {
+    "id": "sculkpact:echo_fragment_bundle",
+    "cost": 60,
+    "result": { "item": "sculkpact:echo_fragment", "count": 4 },
+    "weight": 80,
+    "unlock": { "type": "echo_total", "value": 40 }
+  },
+  {
+    "id": "sculkpact:amethyst_shard",
+    "cost": 120,
+    "result": { "item": "minecraft:amethyst_shard", "count": 2 },
+    "weight": 60,
+    "unlock": { "type": "echo_total", "value": 100 }
+  },
+  {
+    "id": "sculkpact:echo_shard",
+    "cost": 200,
+    "result": { "item": "minecraft:echo_shard", "count": 1 },
+    "weight": 40,
+    "unlock": { "type": "echo_total", "value": 180 }
+  },
+  {
+    "id": "sculkpact:echo_fragment_bulk",
+    "cost": 400,
+    "result": { "item": "sculkpact:echo_fragment", "count": 16 },
+    "weight": 30,
+    "unlock": { "type": "echo_total", "value": 350 }
+  }
+]

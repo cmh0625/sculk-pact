@@ -1,0 +1,22 @@
+{
+  "item.sculkpact.echo_fragment": "Echo Fragment",
+  "entity.sculkpact.echo_trader": "Echo Trader",
+  "command.sculkpact.summon.success": "Summoned an Echo Trader at %s, %s, %s",
+  "command.sculkpact.summon.failure": "Could not summon an Echo Trader",
+  "command.sculkpact.reload.success": "Sculk Pact reloaded: %s trade entries, %s vibration weights",
+  "message.sculkpact.echo_trader.info": "Echo: %s, Alert: %s",
+  "message.sculkpact.trade.success": "Trade complete. Echo consumed.",
+  "message.sculkpact.trade.unknown": "That trade is not available.",
+  "message.sculkpact.trade.locked": "That trade is still locked.",
+  "message.sculkpact.trade.insufficient": "Not enough echo to trade.",
+  "message.sculkpact.trade.no_trader": "The Echo Trader is no longer available.",
+  "screen.sculkpact.echo_trade.title": "Echo Trade",
+  "screen.sculkpact.echo_trade.echo": "Echo: %s",
+  "screen.sculkpact.echo_trade.alert": "Alert: %s",
+  "screen.sculkpact.echo_trade.cost": "Cost: %s",
+  "sculkpact.trade.echo_fragment_starter": "Starter Echo Fragment",
+  "sculkpact.trade.echo_fragment_bundle": "Echo Fragment Bundle",
+  "sculkpact.trade.amethyst_shard": "Amethyst Shards",
+  "sculkpact.trade.echo_shard": "Echo Shard",
+  "sculkpact.trade.echo_fragment_bulk": "Bulk Echo Fragments"
+}

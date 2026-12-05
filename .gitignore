@@ -1,0 +1,15 @@
+# 忽略构建产物与运行目录
+.gradle/
+build/
+run/
+out/
+*.class
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+bin/

@@ -1,0 +1,22 @@
+{
+  "item.sculkpact.echo_fragment": "Echofragment",
+  "entity.sculkpact.echo_trader": "Echohändler",
+  "command.sculkpact.summon.success": "Ein Echohändler wurde bei %s, %s, %s herbeigerufen",
+  "command.sculkpact.summon.failure": "Der Echohändler konnte nicht herbeigerufen werden",
+  "command.sculkpact.reload.success": "Der Sculk-Pakt wurde neu geladen: %s Geschäfte, %s Vibrationsgewichte",
+  "message.sculkpact.echo_trader.info": "Echo: %s, Warnung: %s",
+  "message.sculkpact.trade.success": "Handel abgeschlossen. Echo verbraucht.",
+  "message.sculkpact.trade.unknown": "Dieses Angebot ist nicht verfügbar.",
+  "message.sculkpact.trade.locked": "Dieses Angebot ist noch gesperrt.",
+  "message.sculkpact.trade.insufficient": "Nicht genug Echo für den Handel.",
+  "message.sculkpact.trade.no_trader": "Der Echohändler ist nicht mehr verfügbar.",
+  "screen.sculkpact.echo_trade.title": "Echo-Handel",
+  "screen.sculkpact.echo_trade.echo": "Echo: %s",
+  "screen.sculkpact.echo_trade.alert": "Warnung: %s",
+  "screen.sculkpact.echo_trade.cost": "Kosten: %s",
+  "sculkpact.trade.echo_fragment_starter": "Einstiegs-Echofragment",
+  "sculkpact.trade.echo_fragment_bundle": "Echofragment-Bundle",
+  "sculkpact.trade.amethyst_shard": "Amethyst-Splitter",
+  "sculkpact.trade.echo_shard": "Echosplit",
+  "sculkpact.trade.echo_fragment_bulk": "Großes Echofragment-Sortiment"
+}

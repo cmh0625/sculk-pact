@@ -1,0 +1,22 @@
+{
+  "item.sculkpact.echo_fragment": "回響碎片",
+  "entity.sculkpact.echo_trader": "回響交易者",
+  "command.sculkpact.summon.success": "已於 %s, %s, %s 生成回響交易者",
+  "command.sculkpact.summon.failure": "無法生成回響交易者",
+  "command.sculkpact.reload.success": "幽匿契約已重載：%s 條兌換條目，%s 條振動權重",
+  "message.sculkpact.echo_trader.info": "回聲值：%s，警覺值：%s",
+  "message.sculkpact.trade.success": "交易完成，回聲值已扣除。",
+  "message.sculkpact.trade.unknown": "該兌換條目不存在。",
+  "message.sculkpact.trade.locked": "該兌換條目尚未解鎖。",
+  "message.sculkpact.trade.insufficient": "回聲值不足，無法兌換。",
+  "message.sculkpact.trade.no_trader": "回響交易者已不可用。",
+  "screen.sculkpact.echo_trade.title": "回響交易",
+  "screen.sculkpact.echo_trade.echo": "回聲值：%s",
+  "screen.sculkpact.echo_trade.alert": "警覺值：%s",
+  "screen.sculkpact.echo_trade.cost": "消耗：%s",
+  "sculkpact.trade.echo_fragment_starter": "初始回響碎片",
+  "sculkpact.trade.echo_fragment_bundle": "回響碎片包",
+  "sculkpact.trade.amethyst_shard": "紫水晶碎屑",
+  "sculkpact.trade.echo_shard": "回響核心",
+  "sculkpact.trade.echo_fragment_bulk": "大量回響碎片"
+}

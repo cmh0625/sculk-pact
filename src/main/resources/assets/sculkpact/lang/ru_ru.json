@@ -1,0 +1,22 @@
+{
+  "item.sculkpact.echo_fragment": "Осколок Эха",
+  "entity.sculkpact.echo_trader": "Торговец Эхом",
+  "command.sculkpact.summon.success": "Торговец Эхом вызван в %s, %s, %s",
+  "command.sculkpact.summon.failure": "Не удалось вызвать Торговца Эхом",
+  "command.sculkpact.reload.success": "Договор Скулька перезагружен: %s сделок, %s весов колебаний",
+  "message.sculkpact.echo_trader.info": "Эхо: %s, Предупреждение: %s",
+  "message.sculkpact.trade.success": "Сделка выполнена. Эхо потрачено.",
+  "message.sculkpact.trade.unknown": "Эта сделка недоступна.",
+  "message.sculkpact.trade.locked": "Эта сделка ещё заблокирована.",
+  "message.sculkpact.trade.insufficient": "Недостаточно Эха для сделки.",
+  "message.sculkpact.trade.no_trader": "Торговец Эхом недоступен.",
+  "screen.sculkpact.echo_trade.title": "Торговля Эхом",
+  "screen.sculkpact.echo_trade.echo": "Эхо: %s",
+  "screen.sculkpact.echo_trade.alert": "Предупреждение: %s",
+  "screen.sculkpact.echo_trade.cost": "Стоимость: %s",
+  "sculkpact.trade.echo_fragment_starter": "Первый осколок Эха",
+  "sculkpact.trade.echo_fragment_bundle": "Набор осколков Эха",
+  "sculkpact.trade.amethyst_shard": "Осколки аметиста",
+  "sculkpact.trade.echo_shard": "Осколок Эха",
+  "sculkpact.trade.echo_fragment_bulk": "Много осколков Эха"
+}

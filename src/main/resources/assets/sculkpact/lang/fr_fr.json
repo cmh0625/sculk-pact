@@ -1,0 +1,22 @@
+{
+  "item.sculkpact.echo_fragment": "Fragment d'Écho",
+  "entity.sculkpact.echo_trader": "Commerçant de l'Écho",
+  "command.sculkpact.summon.success": "Un Commerçant de l'Écho a été invoqué en %s, %s, %s",
+  "command.sculkpact.summon.failure": "Impossible d'invoquer un Commerçant de l'Écho",
+  "command.sculkpact.reload.success": "Le Pacte du Sculk a été rechargé : %s offres, %s poids de vibration",
+  "message.sculkpact.echo_trader.info": "Écho : %s, Alerte : %s",
+  "message.sculkpact.trade.success": "Échange effectué. L'Écho a été consommé.",
+  "message.sculkpact.trade.unknown": "Cette offre n'est pas disponible.",
+  "message.sculkpact.trade.locked": "Cette offre est encore verrouillée.",
+  "message.sculkpact.trade.insufficient": "Pas assez d'Écho pour échanger.",
+  "message.sculkpact.trade.no_trader": "Le Commerçant de l'Écho n'est plus disponible.",
+  "screen.sculkpact.echo_trade.title": "Échange d'Écho",
+  "screen.sculkpact.echo_trade.echo": "Écho : %s",
+  "screen.sculkpact.echo_trade.alert": "Alerte : %s",
+  "screen.sculkpact.echo_trade.cost": "Coût : %s",
+  "sculkpact.trade.echo_fragment_starter": "Fragment d'Écho de départ",
+  "sculkpact.trade.echo_fragment_bundle": "Paquet de fragments d'Écho",
+  "sculkpact.trade.amethyst_shard": "Éclats d'améthyste",
+  "sculkpact.trade.echo_shard": "Fragment d'Écho",
+  "sculkpact.trade.echo_fragment_bulk": "Grand stock de fragments d'Écho"
+}

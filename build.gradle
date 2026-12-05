@@ -1,0 +1,39 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version "1.17.19"
+    id 'maven-publish'
+}
+
+group = "dev.sculkpact"
+// 版本走 gradle.properties 的 mod_version；文件名里 loader/mc 段用固定后缀，
+// 最终 jar：sculkpact-0.1.0+fabric-mc1.21.1.jar（加号式，用户锁定）。
+version = "${project.mod_version}+fabric-mc${project.minecraft_version}"
+base {
+    archivesName = "sculkpact"
+}
+
+dependencies {
+    // [mc:dependencies]
+    minecraft "com.mojang:minecraft:${project.minecraft_version}"
+    // 官方 Mojang 映射（mojmap）：Fabric 1.x 时代全用 mojmap，不用 yarn。
+    // mojmap 工程里类名是 BuiltInRegistries/Item.Properties/CommandSourceStack 等，
+    // 与社区教程常见的 Yarn 名（Registries/Item.Settings/ServerCommandSource）不同，勿混用。
+    mappings loom.officialMojangMappings()
+    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+}
+
+processResources {
+    // 把 Gradle version 展开进 fabric.mod.json 的 ${version}。
+    filesMatching('fabric.mod.json') {
+        expand "version": project.mod_version
+    }
+}
+
+// 目标 Java 版本用 toolchain 声明：环境 JDK 低于目标时，只有 toolchain 会让 foojay
+// 自动 provision 对应 JDK（不用 options.release 手写）。
+java {
+    withSourcesJar()
+    toolchain {
+        languageVersion = JavaLanguageVersion.of(21)
+    }
+}
